@@ -1,226 +1,35 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#28483f">
-<title>Мой волшебный мир</title>
-<style>
-:root{--bg:#f3f0e7;--paper:#fffdf7;--ink:#263b34;--muted:#718078;--green:#456e5b;--green2:#78977a;--gold:#c59b4c;--line:#e7e1d4;--rose:#c9857b;--shadow:0 10px 28px #243c3212}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#e8eee4 0,#f5f1e8 340px,var(--bg) 100%);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;background:var(--green);color:white;font-weight:650}button.secondary{background:#e8eee7;color:var(--ink)}button.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}button.danger{background:#a6534d}button:disabled{opacity:.45;cursor:not-allowed}.app{max-width:1080px;margin:auto;padding:16px 14px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 16px}.brand{font-weight:850;font-size:21px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.hero{background:linear-gradient(125deg,#294d41,#52755e 60%,#a0aa7c);border-radius:24px;color:white;padding:22px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:250px;height:250px;border-radius:50%;background:#ffffff12;right:-70px;top:-100px}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;align-items:center;position:relative;z-index:1}.hero h1{font-size:clamp(24px,4vw,36px);line-height:1.12;margin:6px 0}.hero p{color:#e5eee4;margin:4px 0 12px}.eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:11px;color:#e7d9b5;font-weight:800}.avatar{display:flex;justify-content:center;align-items:center;min-height:170px}.avatar svg{width:min(100%,250px);height:auto;filter:drop-shadow(0 12px 12px #10251d55)}.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.stat{background:#ffffff18;border:1px solid #ffffff24;border-radius:14px;padding:9px 12px;min-width:105px}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:#e5eee4}.progress{height:8px;border-radius:20px;background:#ffffff38;overflow:hidden;margin-top:7px}.progress i{display:block;height:100%;background:#e8d49b;border-radius:20px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow);margin-top:14px}.card h2,.card h3{margin:0 0 10px}.card h2{font-size:19px}.muted{color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.quest{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.quest:last-child{border:0}.check{width:24px;height:24px;border:2px solid #a6b7a5;border-radius:8px;flex:none;background:white;color:var(--green);padding:0}.check.done{background:var(--green);color:white;border-color:var(--green)}.quest-title{font-weight:700}.pill{font-size:11px;border-radius:20px;padding:4px 8px;background:#edf1e9;color:#496653;display:inline-block}.tabs{display:flex;gap:7px;overflow:auto;padding:14px 0 4px;position:sticky;top:0;background:#f3f0e7ed;z-index:5}.tabs button{white-space:nowrap;background:#e5e9df;color:#526458;padding:9px 13px}.tabs button.active{background:var(--green);color:white}.view{display:none}.view.active{display:block}.field{display:flex;flex-direction:column;gap:5px;margin:8px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select,.field textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);min-width:0}.field textarea{min-height:76px;resize:vertical}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.listitem{padding:12px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.small{font-size:12px}.calendarbar{display:flex;align-items:center;justify-content:space-between;gap:8px}.calendarbar strong{font-size:17px}.skill{margin:12px 0}.skill-head{display:flex;justify-content:space-between;gap:8px;font-weight:700}.bar{height:9px;background:#e9ede6;border-radius:20px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#78977a,#c7aa68);border-radius:20px}.room-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.room{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff}.room svg{display:block;width:100%;height:auto;background:#e6e9db}.room-body{padding:12px}.room-body h3{font-size:15px;margin:0 0 3px}.room-body p{margin:0 0 8px;color:var(--muted);font-size:12px}.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#263b34;color:white;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:20;max-width:90vw;display:none}.toast.show{display:block;animation:pop .2s ease}@keyframes pop{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}.modal{position:fixed;inset:0;background:#17251f88;display:none;align-items:center;justify-content:center;padding:15px;z-index:30}.modal.open{display:flex}.modalbox{width:min(100%,560px);max-height:90vh;overflow:auto;background:var(--paper);border-radius:20px;padding:18px}.modalbox h2{margin-top:0}.week{border:1px solid var(--line);padding:13px;border-radius:14px;margin:10px 0}.week-head{display:flex;justify-content:space-between;gap:10px}.badge{background:#f3ead5;color:#755c2c;border-radius:20px;padding:4px 8px;font-size:11px}.empty{padding:18px;text-align:center;color:var(--muted);background:#f7f6f0;border-radius:12px}.footnote{font-size:11px;color:var(--muted);margin-top:12px}.shoprow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.shoprow:last-child{border:0}.navhint{font-size:12px;color:var(--muted)}.dangertext{color:#a6534d}.hidden{display:none!important}
-@media(max-width:650px){.app{padding:10px 10px 100px}.hero{padding:17px}.hero-grid{grid-template-columns:1fr .75fr}.avatar{min-height:110px}.avatar svg{max-width:150px}.grid,.room-grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr 1fr}.brand{font-size:18px}.tabs{margin:0 -10px;padding-left:10px;padding-right:10px}.card{padding:14px}}
-@media(max-width:360px){.hero-grid{grid-template-columns:1fr}.avatar{display:none}.formgrid{grid-template-columns:1fr}.stat{min-width:90px}}
-</style>
-</head>
-<body>
-<div class="app">
-<header class="top">
-  <div class="brand">✨ Мой волшебный мир <small>Твой путь — твои правила</small></div>
-  <div class="top-actions"><button class="ghost" id="exportBtn">Экспорт</button><button class="ghost" id="importBtn">Импорт</button><input type="file" id="importFile" accept="application/json,.json" class="hidden"></div>
-</header>
+✨ Мой волшебный мир
+Твой путь — твои правила
+Экспорт
+Импорт
+ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ
+Создательница мира
+Каждое небольшое действие оживляет твой мир.
+1
+Уровень героя
+0 / 500
+Опыт
 
-<section class="hero">
- <div class="hero-grid">
-  <div>
-   <div class="eyebrow">ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</div>
-   <h1 id="heroName">Создательница мира</h1>
-   <p id="heroSubtitle">Каждое небольшое действие оживляет твой мир.</p>
-   <div class="stats">
-    <div class="stat"><b id="levelVal">1</b><span>Уровень героя</span></div>
-    <div class="stat"><b id="xpVal">0 / 500</b><span>Опыт</span><div class="progress"><i id="heroProgress" style="width:0%"></i></div></div>
-    <div class="stat"><b id="coinVal">0</b><span>Монеты</span></div>
-   </div>
-  </div>
-  <div class="avatar" aria-label="Волшебная иллюстрация"><svg viewBox="0 0 260 190" role="img"><defs><linearGradient id="wing" x2="1" y2="1"><stop stop-color="#f6d98d"/><stop offset="1" stop-color="#b87943"/></linearGradient></defs><circle cx="132" cy="91" r="77" fill="#f5e5b5" opacity=".14"/><path d="M44 146 Q20 93 67 53 Q95 29 111 65 Q84 88 88 145Z" fill="#d7c39a" opacity=".85"/><path d="M177 146 Q227 90 185 51 Q154 27 143 65 Q174 89 160 145Z" fill="#d7c39a" opacity=".85"/><ellipse cx="130" cy="119" rx="52" ry="48" fill="#f0c878"/><ellipse cx="130" cy="76" rx="35" ry="34" fill="#e9bd72"/><path d="M98 60 Q75 19 114 42 L129 59 Q144 24 168 43 L159 68Z" fill="#c58b4d"/><ellipse cx="117" cy="76" rx="5" ry="7" fill="#594631"/><ellipse cx="145" cy="76" rx="5" ry="7" fill="#594631"/><path d="M124 88 Q131 96 138 88" stroke="#9a6544" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M105 122 Q130 143 155 122" stroke="#fff1c9" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M91 151 Q129 167 168 151" stroke="#b37d45" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M126 44 L132 26 L138 44" fill="#f8e7a9"/><circle cx="132" cy="25" r="5" fill="#fff1b5"/><path d="M187 148 Q205 131 220 147 Q231 161 213 165 Q198 168 187 148" fill="#d5d9bf"/><circle cx="211" cy="147" r="3" fill="#697c66"/><path d="M204 155 Q212 159 219 153" stroke="#697c66" stroke-width="2" fill="none"/></svg></div>
- </div>
-</section>
+0
+Монеты
 
-<nav class="tabs" aria-label="Навигация">
- <button class="active" data-view="home">Мой мир</button><button data-view="planner">Планировщик</button><button data-view="season">12 недель</button><button data-view="skills">Навыки</button><button data-view="house">Мой дом</button><button data-view="journal">Летопись</button><button data-view="rewards">Награды</button>
-</nav>
+Мой мир
+Планировщик
+12 недель
+Навыки
+Мой дом
+Летопись
+Награды
+⭐ Главный квест
 
-<main>
-<section class="view active" id="view-home">
- <div class="grid">
-  <div class="card">
-   <div class="row"><h2>⭐ Главный квест</h2><span class="pill" id="todayLabel"></span></div>
-   <div id="mainQuest" class="empty">Добавь главное дело дня в планировщике — оно появится здесь.</div>
-   <div class="actions"><button onclick="switchView('planner')">Открыть планировщик</button></div>
-  </div>
-  <div class="card">
-   <h2>🗓️ План дня</h2><div id="homeTasks"></div>
-  </div>
- </div>
- <div class="card">
-  <div class="row"><h2>🌱 Твой прогресс</h2><span class="muted small" id="overallPct">0% выполнено</span></div>
-  <div class="bar"><i id="overallBar" style="width:0%"></i></div>
-  <p class="muted small">Процент считается по делам выбранной недели. Пустой план — 0%, без ошибок.</p>
- </div>
- <div class="card">
-  <div class="row"><h2>🐉 Послание Дракоши</h2><span class="badge">Твой спутник</span></div>
-  <p id="dragonMessage">«Даже маленький шаг — это настоящее волшебство!»</p>
- </div>
-</section>
+Добавь главное дело дня в планировщике — оно появится здесь.
+Открыть планировщик
+🗓️ План дня
 
-<section class="view" id="view-planner">
- <div class="card">
-  <div class="calendarbar"><button class="secondary" id="prevDay">‹</button><strong id="selectedDateLabel"></strong><button class="secondary" id="nextDay">›</button></div>
-  <div class="row" style="margin-top:12px"><span class="muted small">Выбери день и управляй своими делами.</span><button id="todayBtn" class="ghost">Сегодня</button></div>
- </div>
- <div class="card">
-  <div class="row"><h2>📜 Дела и квесты</h2><button id="addTaskBtn">＋ Добавить дело</button></div>
-  <div id="taskList"></div>
- </div>
- <div class="card">
-  <h2>✍️ Быстрое добавление</h2>
-  <form id="taskForm">
-   <input type="hidden" id="taskId">
-   <div class="field"><label for="taskTitle">Название дела</label><input id="taskTitle" required maxlength="100" placeholder="Например, прогулка или важный звонок"></div>
-   <div class="formgrid">
-    <div class="field"><label for="taskDate">Дата</label><input type="date" id="taskDate" required></div>
-    <div class="field"><label for="taskTime">Время (необязательно)</label><input type="time" id="taskTime"></div>
-    <div class="field"><label for="taskSkill">Навык</label><select id="taskSkill"></select></div>
-    <div class="field"><label for="taskXP">Награда XP (5–100)</label><input type="number" id="taskXP" min="5" max="100" step="1" value="10" required></div>
-   </div>
-   <div class="formgrid">
-    <div class="field"><label for="taskRepeat">Повторение</label><select id="taskRepeat"><option value="none">Не повторять</option><option value="daily">Каждый день</option><option value="weekly">Каждую неделю в этот день</option></select></div>
-    <div class="field"><label for="taskMain">Главный квест дня</label><select id="taskMain"><option value="no">Нет</option><option value="yes">Да</option></select></div>
-   </div>
-   <div class="actions"><button type="submit" id="saveTaskBtn">Сохранить дело</button><button type="button" class="secondary" id="cancelEditBtn">Очистить форму</button></div>
-   <p class="footnote">Повторение создаёт отдельное выполнение на каждый день. Награда начисляется за каждое отмеченное выполнение.</p>
-  </form>
- </div>
-</section>
+🌱 Твой прогресс
+0% выполнено
 
-<section class="view" id="view-season">
- <div class="card">
-  <div class="row"><h2>🌟 Твой сезон — 12 недель</h2><span class="pill">Настраивается тобой</span></div>
-  <div class="formgrid">
-   <div class="field"><label for="profileName">Как к тебе обращаться</label><input id="profileName" placeholder="Введи имя или обращение"></div>
-   <div class="field"><label for="cycleStart">Дата начала цикла</label><input type="date" id="cycleStart"></div>
-  </div>
-  <div class="field"><label for="seasonTitle">Название сезона</label><input id="seasonTitle" value="Новая глава"></div>
-  <div class="actions"><button id="saveProfile">Сохранить настройки</button></div>
- </div>
- <div class="card">
-  <h2>🎯 Цели на 12 недель (до трёх)</h2>
-  <form id="goalForm">
-   <input type="hidden" id="goalId">
-   <div class="field"><label for="goalTitle">Цель</label><input id="goalTitle" required placeholder="Какого результата хочешь достичь?"></div>
-   <div class="formgrid"><div class="field"><label for="goalTarget">Целевое значение (необязательно)</label><input id="goalTarget" type="number" min="0" step="any" placeholder="Например, 12"></div><div class="field"><label for="goalUnit">Единица измерения</label><input id="goalUnit" placeholder="видео, занятий, кг..."></div></div>
-   <div class="field"><label for="goalCurrent">Текущее значение</label><input id="goalCurrent" type="number" min="0" step="any" value="0"></div>
-   <div class="actions"><button type="submit">Сохранить цель</button><button type="button" class="secondary" id="clearGoal">Очистить</button></div>
-  </form>
-  <div id="goalList"></div>
- </div>
- <div class="card">
-  <div class="row"><h2>📆 Недельный план</h2><div class="row"><button class="secondary" id="prevWeek">‹</button><span id="weekNumber" class="pill">Неделя 1</span><button class="secondary" id="nextWeek">›</button></div></div>
-  <div class="field"><label for="weekQuest">Главный квест недели</label><input id="weekQuest" placeholder="Самое важное на этой неделе"></div>
-  <div class="field"><label for="weekPlan">План недели</label><textarea id="weekPlan" placeholder="Запиши несколько важных шагов..."></textarea></div>
-  <div class="field"><label for="weekNote">Заметка об итогах недели</label><textarea id="weekNote" placeholder="Что получилось? Что хочется изменить?"></textarea></div>
-  <div class="row"><span class="muted small" id="weekDates"></span><b id="weekPct">0% действий</b></div><div class="bar"><i id="weekBar" style="width:0%"></i></div>
-  <div class="actions"><button id="saveWeek">Сохранить неделю</button></div>
- </div>
- <div class="card"><h2>🧭 Все 12 недель</h2><div id="allWeeks"></div></div>
-</section>
-
-<section class="view" id="view-skills">
- <div class="card"><h2>🌿 Дерево навыков</h2><p class="muted small">Выполненное дело развивает один выбранный навык. Каждый навык получает столько же XP, сколько и герой.</p><div id="skillsList"></div></div>
-</section>
-
-<section class="view" id="view-house">
- <div class="card"><div class="row"><h2>🏡 Волшебный дом</h2><span class="pill" id="houseBalance">0 монет</span></div><p class="muted small">Каждая комната проходит пять состояний: исходный интерьер и четыре улучшения. Покупки сохраняются, даже если позже баланс станет отрицательным.</p><div id="rooms" class="room-grid"></div></div>
- <div class="card"><h2>🧾 Журнал покупок</h2><div id="purchaseLog"></div></div>
-</section>
-
-<section class="view" id="view-journal">
- <div class="card"><h2>📖 Летопись Создательницы</h2>
-  <form id="journalForm"><div class="field"><label for="journalDate">Дата записи</label><input type="date" id="journalDate" required></div><div class="field"><label for="journalMood">Настроение / самочувствие</label><input id="journalMood" placeholder="Как ты сегодня?"></div><div class="field"><label for="journalText">Мысли, идеи и маленькие победы</label><textarea id="journalText" placeholder="Запиши то, что хочется сохранить..."></textarea></div><div class="actions"><button type="submit">Сохранить запись</button></div></form>
-  <div id="journalList"></div>
- </div>
-</section>
-
-<section class="view" id="view-rewards">
- <div class="card"><h2>🎁 Личные награды</h2><p class="muted small">Создавай собственные радости и указывай их цену в монетах.</p>
-  <form id="rewardForm"><input type="hidden" id="rewardId"><div class="formgrid"><div class="field"><label for="rewardName">Награда</label><input id="rewardName" required placeholder="Например, новая книга"></div><div class="field"><label for="rewardPrice">Цена в монетах</label><input id="rewardPrice" type="number" min="0" step="1" value="10" required></div></div><div class="actions"><button type="submit">Добавить награду</button></div></form>
-  <div id="rewardList"></div>
- </div>
- <div class="card"><h2>🏅 Достижения</h2><div id="achievements"></div></div>
-</section>
-</main>
-</div>
-
-<div class="modal" id="confirmModal"><div class="modalbox"><h2 id="modalTitle">Подтверждение</h2><p id="modalText"></p><div class="actions"><button id="modalYes">Подтвердить</button><button class="secondary" id="modalNo">Отмена</button></div></div></div>
-<div class="toast" id="toast" role="status"></div>
-<script>
-'use strict';
-const KEY='my_magic_world_planner_v1';
-const SKILLS=['Забота о себе','Сила и пластичность','Созидание','Мастерство','Мудрость','Вдохновение'];
-const ROOM_NAMES=['Комната пробуждения','Территория лёгкости','Мастерская прикосновений','Библиотека мудрости','Пространство вдохновения','Сад созидания'];
-const ROOM_ICONS=['🌙','🦋','✨','📚','🎨','🌿'];
-const UPGRADE_COSTS=[15,35,60,100];
-const today=()=>{const d=new Date();return localDate(d)};
-function localDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
-function parseDate(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)}
-function shiftDate(s,n){const d=parseDate(s);d.setDate(d.getDate()+n);return localDate(d)}
-function fmt(s,opts={day:'numeric',month:'long',year:'numeric'}){if(!s)return 'Дата не выбрана';return new Intl.DateTimeFormat('ru-RU',opts).format(parseDate(s))}
-function uid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36)}
-function fresh(){return {version:1,profile:{name:'',cycleStart:'',seasonTitle:'Новая глава'},tasks:[],goals:[],weeks:Array.from({length:12},()=>({quest:'',plan:'',note:''})),currentWeek:0,selectedDate:today(),skills:Object.fromEntries(SKILLS.map(s=>[s,0])),rooms:Array.from({length:6},()=>({level:0})),purchases:[],rewards:[],journal:[],createdAt:new Date().toISOString()}}
-let state=load();
-function load(){try{const raw=localStorage.getItem(KEY);if(!raw)return fresh();const x=JSON.parse(raw);return validateAndNormalize(x)}catch(e){console.error(e);return fresh()}}
-function validateAndNormalize(x){if(!x||typeof x!=='object'||x.version!==1)throw new Error('Формат сохранения не распознан');const d=fresh();return {...d,...x,profile:{...d.profile,...(x.profile||{})},weeks:Array.from({length:12},(_,i)=>({...d.weeks[i],...((x.weeks||[])[i]||{})})),skills:{...d.skills,...(x.skills||{})},rooms:Array.from({length:6},(_,i)=>({...d.rooms[i],...((x.rooms||[])[i]||{})})),tasks:Array.isArray(x.tasks)?x.tasks:[],goals:Array.isArray(x.goals)?x.goals:[],purchases:Array.isArray(x.purchases)?x.purchases:[],rewards:Array.isArray(x.rewards)?x.rewards:[],journal:Array.isArray(x.journal)?x.journal:[]}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));renderAll()}catch(e){console.error(e);toast('Не удалось сохранить данные. Проверь свободное место в браузере.');}}
-function totalXP(){return state.tasks.reduce((a,t)=>a+(t.completions||[]).reduce((b,c)=>b+(c.xp||0),0),0)}
-function spent(){return state.purchases.reduce((a,p)=>a+(p.cost||0),0)}
-function coins(){return Math.floor(totalXP()/5)-spent()}
-function heroLevel(){return Math.floor(totalXP()/500)+1}
-function xpToNext(){return totalXP()%500}
-function taskInstances(date){const out=[];state.tasks.forEach(t=>{if(t.repeat==='none'){if(t.date===date)out.push({task:t,date})}else if(date>=t.date&&((t.repeat==='daily')||(t.repeat==='weekly'&&parseDate(date).getDay()===parseDate(t.date).getDay()))){out.push({task:t,date})}});return out.sort((a,b)=>(a.task.time||'').localeCompare(b.task.time||''))}
-function completion(t,date){return (t.completions||[]).find(c=>c.date===date)}
-function weekBounds(index){const start=state.profile.cycleStart?state.profile.cycleStart:today();const s=shiftDate(start,index*7);return [s,shiftDate(s,6)]}
-function activeWeekIndex(){if(!state.profile.cycleStart)return 0;const diff=Math.floor((parseDate(today())-parseDate(state.profile.cycleStart))/86400000/7);return Math.max(0,Math.min(11,diff))}
-function weekStats(index){const [a,b]=weekBounds(index);let total=0,done=0;for(let d=a;d<=b;d=shiftDate(d,1)){const xs=taskInstances(d);total+=xs.length;done+=xs.filter(x=>completion(x.task,d)).length}return {total,done,pct:total?Math.round(done/total*100):0}}
-function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function switchView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+v));document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='planner')renderPlanner();if(v==='season')renderSeason();if(v==='house')renderHouse();window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
-window.switchView=switchView;
-function renderAll(){renderHome();renderPlanner();renderSeason();renderSkills();renderHouse();renderJournal();renderRewards();document.getElementById('heroName').textContent=state.profile.name?state.profile.name+' — Создательница мира':'Создательница мира';document.getElementById('levelVal').textContent=heroLevel();document.getElementById('xpVal').textContent=xpToNext()+' / 500';document.getElementById('coinVal').textContent=coins();document.getElementById('heroProgress').style.width=(xpToNext()/5)+'%';}
-function renderHome(){const d=state.selectedDate||today();document.getElementById('todayLabel').textContent=fmt(d,{day:'numeric',month:'short'});const xs=taskInstances(d);const main=xs.find(x=>x.task.main)||xs[0];document.getElementById('mainQuest').innerHTML=main?`<b>${esc(main.task.title)}</b><div class="muted small">${esc(main.task.time||'Время не указано')} · ${main.task.xp} XP</div>`:'Добавь главное дело дня в планировщике — оно появится здесь.';document.getElementById('homeTasks').innerHTML=xs.length?xs.slice(0,6).map(x=>{const done=!!completion(x.task,d);return `<div class="quest"><button class="check ${done?'done':''}" aria-label="Отметить">${done?'✓':''}</button><div><div class="quest-title">${esc(x.task.title)}</div><div class="small muted">${esc(x.task.time||'')} · ${x.task.xp} XP</div></div></div>`}).join(''):'<div class="empty">На этот день пока нет дел.</div>';document.querySelectorAll('#homeTasks .check').forEach((b,i)=>b.addEventListener('click',()=>toggleTask(xs[i].task,xs[i].date)));const w=weekStats(state.currentWeek);document.getElementById('overallPct').textContent=w.pct+'% выполнено';document.getElementById('overallBar').style.width=w.pct+'%';}
-function renderPlanner(){const d=state.selectedDate||today();document.getElementById('selectedDateLabel').textContent=fmt(d);document.getElementById('taskDate').value=d;const xs=taskInstances(d);document.getElementById('taskList').innerHTML=xs.length?xs.map(({task:t,date})=>{const c=completion(t,date);return `<div class="listitem"><div class="row"><div style="flex:1;min-width:0"><b>${esc(t.title)}</b><div class="small muted">${esc(t.time||'Без времени')} · ${esc(t.skill)} · ${t.xp} XP ${t.repeat!=='none'?'· Повторяется':''}</div></div><div class="actions" style="margin:0"><button class="${c?'secondary':''}" data-done="${t.id}">${c?'✓ Готово':'Выполнено'}</button><button class="ghost" data-edit="${t.id}">Изменить</button><button class="ghost" data-del="${t.id}">Удалить</button></div></div></div>`}).join(''):'<div class="empty">Пока нет квестов на этот день. Добавь первое дело — и начни собирать опыт.</div>';document.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{const t=state.tasks.find(x=>x.id===b.dataset.done);toggleTask(t,d)});document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editTask(b.dataset.edit));document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>deleteTask(b.dataset.del));}
-function toggleTask(t,d){if(!t)return;t.completions=t.completions||[];const i=t.completions.findIndex(c=>c.date===d);if(i>=0){t.completions.splice(i,1);toast('Выполнение отменено, XP и монеты пересчитаны.')}else{t.completions.push({date:d,xp:Number(t.xp),skill:t.skill,at:new Date().toISOString()});toast('Квест выполнен! +' + t.xp + ' XP.')}save()}
-function clearTaskForm(){document.getElementById('taskForm').reset();document.getElementById('taskId').value='';document.getElementById('taskDate').value=state.selectedDate;document.getElementById('taskXP').value=10;document.getElementById('saveTaskBtn').textContent='Сохранить дело'}
-function editTask(id){const t=state.tasks.find(x=>x.id===id);if(!t)return;document.getElementById('taskId').value=t.id;document.getElementById('taskTitle').value=t.title;document.getElementById('taskDate').value=t.date;document.getElementById('taskTime').value=t.time||'';document.getElementById('taskSkill').value=t.skill;document.getElementById('taskXP').value=t.xp;document.getElementById('taskRepeat').value=t.repeat;document.getElementById('taskMain').value=t.main?'yes':'no';document.getElementById('saveTaskBtn').textContent='Сохранить изменения';document.getElementById('taskTitle').focus()}
-function deleteTask(id){ask('Удалить дело?','Удаление дела также уберёт его отметки и начисленный за них опыт.',()=>{state.tasks=state.tasks.filter(t=>t.id!==id);save();toast('Дело удалено.')})}
-document.getElementById('taskForm').addEventListener('submit',e=>{e.preventDefault();const title=document.getElementById('taskTitle').value.trim(),date=document.getElementById('taskDate').value,xp=Number(document.getElementById('taskXP').value);if(!title||!date||!Number.isInteger(xp)||xp<5||xp>100){toast('Проверь название, дату и XP от 5 до 100.');return}const id=document.getElementById('taskId').value;const data={title,date,time:document.getElementById('taskTime').value,skill:document.getElementById('taskSkill').value,xp,repeat:document.getElementById('taskRepeat').value,main:document.getElementById('taskMain').value==='yes'};if(id){const old=state.tasks.find(t=>t.id===id);if(old){Object.assign(old,data);/* keep existing completion records; XP/skill of past completion remains historical */}}else state.tasks.push({id:uid(),...data,completions:[]});state.selectedDate=date;clearTaskForm();save();toast(id?'Дело обновлено.':'Новое дело добавлено.')});
-document.getElementById('addTaskBtn').onclick=()=>{clearTaskForm();document.getElementById('taskTitle').focus()};
-document.getElementById('cancelEditBtn').onclick=clearTaskForm;
-document.getElementById('prevDay').onclick=()=>{state.selectedDate=shiftDate(state.selectedDate,-1);save()};
-document.getElementById('nextDay').onclick=()=>{state.selectedDate=shiftDate(state.selectedDate,1);save()};
-document.getElementById('todayBtn').onclick=()=>{state.selectedDate=today();save()};
-function renderSeason(){document.getElementById('profileName').value=state.profile.name||'';document.getElementById('cycleStart').value=state.profile.cycleStart||'';document.getElementById('seasonTitle').value=state.profile.seasonTitle||'Новая глава';const gf=document.getElementById('goalList');gf.innerHTML=state.goals.length?state.goals.map(g=>`<div class="listitem"><div class="row"><div style="flex:1"><b>${esc(g.title)}</b><div class="small muted">${g.current??0}${g.target!==''&&g.target!=null?' / '+g.target:''} ${esc(g.unit||'')}</div>${g.target>0?`<div class="bar"><i style="width:${Math.min(100,(g.current||0)/g.target*100)}%"></i></div>`:''}</div><div class="actions"><button class="ghost" data-goaledit="${g.id}">Изменить</button><button class="ghost" data-goaldel="${g.id}">Удалить</button></div></div></div>`).join(''):'<div class="empty">Добавь от одной до трёх целей. Можно оставить пустым и вернуться позже.</div>';document.querySelectorAll('[data-goaledit]').forEach(b=>b.onclick=()=>{const g=state.goals.find(x=>x.id===b.dataset.goaledit);document.getElementById('goalId').value=g.id;document.getElementById('goalTitle').value=g.title;document.getElementById('goalTarget').value=g.target??'';document.getElementById('goalUnit').value=g.unit||'';document.getElementById('goalCurrent').value=g.current||0});document.querySelectorAll('[data-goaldel]').forEach(b=>b.onclick=()=>{state.goals=state.goals.filter(g=>g.id!==b.dataset.goaldel);save()});const i=state.currentWeek,[a,b]=weekBounds(i),st=weekStats(i),w=state.weeks[i];document.getElementById('weekNumber').textContent='Неделя '+(i+1);document.getElementById('weekDates').textContent=fmt(a,{day:'numeric',month:'short'})+' — '+fmt(b,{day:'numeric',month:'short'});document.getElementById('weekPct').textContent=st.pct+'% действий';document.getElementById('weekBar').style.width=st.pct+'%';document.getElementById('weekQuest').value=w.quest||'';document.getElementById('weekPlan').value=w.plan||'';document.getElementById('weekNote').value=w.note||'';document.getElementById('allWeeks').innerHTML=state.weeks.map((x,j)=>{const s=weekStats(j);return `<div class="week"><div class="week-head"><b>Неделя ${j+1}</b><span class="badge">${s.pct}% · ${s.done}/${s.total}</span></div><div class="small muted">${esc(x.quest||'Главный квест не задан')}</div><div class="bar"><i style="width:${s.pct}%"></i></div></div>`}).join('')}
-document.getElementById('saveProfile').onclick=()=>{state.profile.name=document.getElementById('profileName').value.trim();state.profile.cycleStart=document.getElementById('cycleStart').value;state.profile.seasonTitle=document.getElementById('seasonTitle').value.trim()||'Новая глава';save();toast('Настройки сезона сохранены.')};
-document.getElementById('goalForm').onsubmit=e=>{e.preventDefault();const title=document.getElementById('goalTitle').value.trim();if(!title)return;const id=document.getElementById('goalId').value;const g={id:id||uid(),title,target:document.getElementById('goalTarget').value===''?'':Number(document.getElementById('goalTarget').value),unit:document.getElementById('goalUnit').value,current:Number(document.getElementById('goalCurrent').value)||0};if(id){const ix=state.goals.findIndex(x=>x.id===id);if(ix>=0)state.goals[ix]=g}else{if(state.goals.length>=3){toast('Можно добавить не больше трёх целей.');return}state.goals.push(g)}e.target.reset();document.getElementById('goalId').value='';document.getElementById('goalCurrent').value=0;save()};
-document.getElementById('clearGoal').onclick=()=>{document.getElementById('goalForm').reset();document.getElementById('goalId').value='';document.getElementById('goalCurrent').value=0};
-document.getElementById('prevWeek').onclick=()=>{state.currentWeek=Math.max(0,state.currentWeek-1);renderSeason()};
-document.getElementById('nextWeek').onclick=()=>{state.currentWeek=Math.min(11,state.currentWeek+1);renderSeason()};
-document.getElementById('saveWeek').onclick=()=>{const w=state.weeks[state.currentWeek];w.quest=document.getElementById('weekQuest').value;w.plan=document.getElementById('weekPlan').value;w.note=document.getElementById('weekNote').value;save();toast('План недели сохранён.')};
-function renderSkills(){const totals=Object.fromEntries(SKILLS.map(s=>[s,0]));state.tasks.forEach(t=>(t.completions||[]).forEach(c=>{const skill=c.skill||t.skill;if(Object.prototype.hasOwnProperty.call(totals,skill))totals[skill]+=Number(c.xp)||0}));document.getElementById('skillsList').innerHTML=SKILLS.map(s=>{const xp=totals[s]||0,l=Math.floor(xp/200)+1,p=xp%200;return `<div class="skill"><div class="skill-head"><span>${esc(s)}</span><span>Уровень ${l} · ${p}/200 XP</span></div><div class="bar"><i style="width:${p/2}%"></i></div></div>`}).join('')}
-function roomSVG(index,level){const wall=['#e8dfc8','#dce7dc','#ead9ce','#d9dce8','#eee2c5','#d9e5d4'][index],floor=['#ad9879','#9da98f','#ad8d7a','#9898a9','#b69b71','#92a88b'][index];const plant=level>=1?'<path d="M45 140 Q25 100 42 78 Q58 101 50 128 M48 126 Q64 91 78 88 Q76 117 52 136" fill="#668b66"/><rect x="40" y="136" width="20" height="18" rx="4" fill="#b87958"/>':'';const lamp=level>=2?'<path d="M245 90 L245 145 M232 91 L258 91 L245 64Z" fill="#b78d4e"/><circle cx="245" cy="88" r="28" fill="#f4df9c" opacity=".17"/>':'';const rug=level>=3?'<ellipse cx="155" cy="153" rx="68" ry="17" fill="#c58b79" opacity=".65"/>':'';const art=level>=4?'<rect x="165" y="35" width="55" height="43" rx="3" fill="#b68a4e"/><rect x="170" y="40" width="45" height="33" fill="#e7e1c7"/><path d="M172 69 Q186 44 196 60 Q206 35 213 69" fill="#78977a"/>':'';return `<svg viewBox="0 0 300 180" aria-label="Интерьер комнаты"><defs><linearGradient id="w${index}" x2="0" y2="1"><stop stop-color="${wall}"/><stop offset="1" stop-color="#f8f1df"/></linearGradient></defs><path d="M15 18 L150 4 L285 18 L285 132 L15 132Z" fill="url(#w${index})"/><path d="M15 132 L150 86 L285 132 L150 176Z" fill="${floor}"/><path d="M15 18 L150 4 L150 86 L15 132Z" fill="#ffffff" opacity=".12"/><path d="M150 4 L285 18 L285 132 L150 86Z" fill="#000" opacity=".035"/><path d="M100 38 L145 33 L145 79 L100 88Z" fill="#91a99b" opacity=".65" stroke="#fff" stroke-width="3"/><path d="M108 42 L108 84 M137 37 L137 80" stroke="#fff" stroke-width="2" opacity=".8"/><path d="M90 116 Q150 95 208 117 L208 135 Q150 119 90 137Z" fill="#9a785f"/><path d="M90 116 Q150 96 208 117 L150 139Z" fill="#d6b28a"/><path d="M105 113 Q150 100 190 114" stroke="#f3dfc0" stroke-width="4" fill="none"/>${plant}${lamp}${rug}${art}<circle cx="245" cy="30" r="11" fill="#f7e2a0" opacity="${level>=1?'.9':'.35'}"/></svg>`}
-function renderHouse(){document.getElementById('houseBalance').textContent=coins()+' монет';document.getElementById('rooms').innerHTML=ROOM_NAMES.map((name,i)=>{const lv=state.rooms[i]?.level||0;const next=UPGRADE_COSTS[lv];const bought=lv>=4;return `<article class="room">${roomSVG(i,lv)}<div class="room-body"><h3>${ROOM_ICONS[i]} ${name}</h3><p>${lv===0?'Исходный интерьер':`Улучшений: ${lv} из 4`}</p><div class="small muted">${bought?'Комната полностью обустроена':`Следующее улучшение: ${next} монет`}</div><button style="width:100%;margin-top:9px" data-buyroom="${i}" ${bought||coins()<next?'disabled':''}>${bought?'Все улучшения открыты':`Улучшить за ${next} монет`}</button></div></article>`}).join('');document.querySelectorAll('[data-buyroom]').forEach(b=>b.onclick=()=>buyRoom(Number(b.dataset.buyroom)));document.getElementById('purchaseLog').innerHTML=state.purchases.length?state.purchases.slice().reverse().map(p=>`<div class="shoprow"><div><b>${esc(p.name)}</b><div class="small muted">${fmt(p.date,{day:'numeric',month:'short',year:'numeric'})}</div></div><b>−${p.cost} монет</b></div>`).join(''):'<div class="empty">Покупок пока нет.</div>'}
-function buyRoom(i){const lv=state.rooms[i].level;if(lv>=4)return;const cost=UPGRADE_COSTS[lv];if(coins()<cost){toast('Пока недостаточно монет. Новые покупки доступны после пополнения баланса.');return}ask('Улучшить комнату?',`Открыть улучшение «${ROOM_NAMES[i]}» за ${cost} монет?`,()=>{state.rooms[i].level++;state.purchases.push({id:uid(),name:ROOM_NAMES[i]+' — улучшение '+state.rooms[i].level,cost,date:today(),type:'room'});save();toast('В комнате появилось новое волшебное украшение!')})}
-function renderJournal(){document.getElementById('journalDate').value=today();document.getElementById('journalList').innerHTML=state.journal.length?state.journal.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(j=>`<div class="listitem"><b>${fmt(j.date)}</b>${j.mood?`<div class="small muted">${esc(j.mood)}</div>`:''}<p style="margin:6px 0">${esc(j.text||'')}</p><button class="ghost" data-jdel="${j.id}">Удалить запись</button></div>`).join(''):'<div class="empty">Здесь будут храниться твои мысли, открытия и маленькие победы.</div>';document.querySelectorAll('[data-jdel]').forEach(b=>b.onclick=()=>{state.journal=state.journal.filter(j=>j.id!==b.dataset.jdel);save()})}
-document.getElementById('journalForm').onsubmit=e=>{e.preventDefault();const date=document.getElementById('journalDate').value;if(!date)return;state.journal.push({id:uid(),date,mood:document.getElementById('journalMood').value,text:document.getElementById('journalText').value});document.getElementById('journalMood').value='';document.getElementById('journalText').value='';save();toast('Запись сохранена в Летописи.')};
-function renderRewards(){document.getElementById('rewardList').innerHTML=state.rewards.length?state.rewards.map(r=>`<div class="shoprow"><div style="flex:1"><b>${esc(r.name)}</b><div class="small muted">${r.price} монет</div></div><div class="actions" style="margin:0"><button data-claim="${r.id}" ${coins()<r.price?'disabled':''}>Получить</button><button class="ghost" data-rdel="${r.id}">Удалить</button></div></div>`).join(''):'<div class="empty">Добавь награду, которую приятно будет получить за накопленные монеты.</div>';document.querySelectorAll('[data-claim]').forEach(b=>b.onclick=()=>claimReward(b.dataset.claim));document.querySelectorAll('[data-rdel]').forEach(b=>b.onclick=()=>{state.rewards=state.rewards.filter(r=>r.id!==b.dataset.rdel);save()});const total=totalXP();const ach=[];if(total>=100)ach.push('🌱 Первые 100 XP');if(total>=500)ach.push('✨ Первый уровень героя');if(state.tasks.some(t=>(t.completions||[]).length>=5))ach.push('📜 Пять выполнений одного квеста');if(state.purchases.length)ach.push('🏡 Первое улучшение дома');if(state.journal.length>=3)ach.push('📖 Летописец — три записи');document.getElementById('achievements').innerHTML=ach.length?ach.map(x=>`<div class="listitem">${x}</div>`).join(''):'<div class="empty">Твои первые достижения уже ждут впереди.</div>'}
-document.getElementById('rewardForm').onsubmit=e=>{e.preventDefault();const name=document.getElementById('rewardName').value.trim(),price=Number(document.getElementById('rewardPrice').value);if(!name||!Number.isInteger(price)||price<0){toast('Проверь название и цену награды.');return}state.rewards.push({id:uid(),name,price});e.target.reset();document.getElementById('rewardPrice').value=10;save();toast('Личная награда добавлена.')};
-function claimReward(id){const r=state.rewards.find(x=>x.id===id);if(!r||coins()<r.price){toast('Недостаточно монет для этой награды.');return}ask('Получить награду?',`Отметить «${r.name}» как полученную за ${r.price} монет?`,()=>{state.purchases.push({id:uid(),name:'Личная награда: '+r.name,cost:r.price,date:today(),type:'reward'});save();toast('Пусть эта радость станет хорошим моментом!')})}
-let modalAction=null;function ask(title,text,action){modalAction=action;document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;document.getElementById('confirmModal').classList.add('open')}
-document.getElementById('modalYes').onclick=()=>{document.getElementById('confirmModal').classList.remove('open');if(modalAction)modalAction();modalAction=null};document.getElementById('modalNo').onclick=()=>{document.getElementById('confirmModal').classList.remove('open');modalAction=null};
-document.getElementById('exportBtn').onclick=()=>{try{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='moy-volshebny-mir-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);toast('Резервная копия подготовлена.')}catch(e){toast('Ошибка экспорта: '+e.message)}};
-document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
-document.getElementById('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const txt=await file.text();const parsed=JSON.parse(txt);const checked=validateAndNormalize(parsed);ask('Заменить текущие данные?',`Будут загружены данные из файла «${file.name}». Текущий прогресс будет заменён.`,()=>{state=checked;save();toast('Резервная копия восстановлена.')})}catch(err){toast('Не удалось импортировать файл: '+err.message)}finally{e.target.value=''}};
-function init(){const select=document.getElementById('taskSkill');select.innerHTML=SKILLS.map(s=>`<option>${esc(s)}</option>`).join('');document.getElementById('taskDate').value=state.selectedDate;document.getElementById('journalDate').value=today();document.getElementById('currentWeek');renderAll()}
-init();
-</script>
-</body>
-</html>
+Процент считается по делам выбранной недели. Пустой план — 0%, без ошибок.
+🐉 Послание Дракоши
+Твой спутник
+«Даже маленький шаг — это настоящее волшебство!»
